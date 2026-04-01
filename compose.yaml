@@ -1,21 +1,4 @@
 services:
-  postgres:
-    image: postgres:18.3-alpine3.23
-    container_name: postgres
-    env_file:
-      - .env
-    ports:
-      - "${POSTGRES_SERVER}:${POSTGRES_PORT}:5432"
-    volumes:
-      - ./.postgres_data:/var/lib/postgresql/data
-    networks:
-      - ipbd_api
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-
   backend:
     build: ./backend
     container_name: fastapi
@@ -54,6 +37,6 @@ services:
 volumes:
   uv_cache:
 
-networks:
-  ipbd_api:
-    driver: bridge
+# networks:
+#   ipbd_api:
+#     driver: bridge
