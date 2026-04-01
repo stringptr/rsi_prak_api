@@ -28,7 +28,8 @@ services:
       postgres:
         condition: service_healthy
     volumes:
-      - ./backend:/app
+      - ./backend:/app:z
+      - /app/.venv
       - uv_cache:/root/.cache/uv:z
     networks:
       - ipbd_api
