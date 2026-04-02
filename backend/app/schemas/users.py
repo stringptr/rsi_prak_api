@@ -1,0 +1,16 @@
+from pydantic import BaseModel, Field, ConfigDict
+
+
+class UserBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    nama: str = Field(..., min_length=1, max_length=100)
+    nim: str = Field(..., min_length=8, max_length=8)
+    kelas: str = Field(..., min_length=1, max_length=1)
+
+
+class UserRegister(UserBase):
+    pass
+
+
+class User(UserBase):
+    id: int = Field(..., ge=1)
