@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field, ConfigDict
+from app.schemas.auths import BearerToken
 
 
 class UserBase(BaseModel):
@@ -14,3 +15,8 @@ class UserRegister(UserBase):
 
 class User(UserBase):
     id: int = Field(..., ge=1)
+
+
+class UserWithToken(BaseModel):
+    user: UserBase
+    token: BearerToken
