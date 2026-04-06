@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 import app.services.users as user_service
 import app.schemas.users as user_schema
+from app.repositories.users import user_repo
 
 
 router = APIRouter()
