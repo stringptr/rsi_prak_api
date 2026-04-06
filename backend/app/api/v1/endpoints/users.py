@@ -17,3 +17,11 @@ def register(
 ):
     res = user_service.register(db=db, user_in=user_in)
     return res
+
+
+@router.get("/", response_model=list[user_schema.UserWithBlog])
+def get(
+    db: Session = Depends(get_db),
+):
+    res = user_repo.get_all_user_blog(db=db)
+    return res

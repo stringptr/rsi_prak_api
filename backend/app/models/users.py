@@ -1,4 +1,4 @@
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import String
 from app.db.base_model import Base
 
@@ -12,3 +12,5 @@ class User(Base):
         String(8),
     )
     kelas: Mapped[str] = mapped_column(String(1), nullable=False)
+
+    blog: Mapped[list["Blog"]] = relationship("Blog", back_populates="pembuat")
