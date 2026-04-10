@@ -8,7 +8,7 @@ import app.schemas.blogs as blog_schema
 class BlogRepository(BaseRepository[BlogModel]):
     def get_blog(self, db: Session, *, blog_id: int) -> BlogModel:
         query = select(BlogModel).where(BlogModel.id == blog_id)
-        result = db.execute(query).scalar_one()
+        result = db.execute(query).scalar_one_or_none()
         return result
 
     def create_blog(
@@ -37,6 +37,7 @@ class BlogRepository(BaseRepository[BlogModel]):
         query = delete(BlogModel).where(BlogModel.id == blog_id)
         _ = db.execute(query)
         db.commit()
+        return True
 
 
 blog_repo = BlogRepository(BlogModel)

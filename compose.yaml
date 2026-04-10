@@ -1,18 +1,15 @@
 services:
   backend:
     build: ./backend
-    container_name: fastapi
     working_dir: /app
     env_file:
       - .env
     ports:
-      - "${FASTAPI_SERVER}:${FASTAPI_PORT}:80"
+      - "8000:80"
     volumes:
       - ./backend:/app:z
       - /app/.venv
       - uv_cache:/root/.cache/uv:z
-    networks:
-      - ipbd_prak_api
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
       timeout: 5s
@@ -33,7 +30,3 @@ services:
 
 volumes:
   uv_cache:
-
-networks:
-  ipbd_prak_api:
-    driver: bridge

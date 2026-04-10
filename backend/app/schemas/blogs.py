@@ -17,3 +17,4 @@ class BlogWithIdPembuat(BlogBase):
 
 class Blog(BlogWithId):
     id_pembuat: int = Field(..., ge=1)
+    model_config = ConfigDict(from_attributes=True)

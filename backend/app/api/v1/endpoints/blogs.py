@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 import app.schemas.blogs as blog_schema
@@ -23,10 +23,12 @@ def create(
 @router.get("/{blog_id}", response_model=blog_schema.Blog)
 def get(blog_id: int, db: Session = Depends(get_db)):
     res = blog_repo.get_blog(db=db, blog_id=blog_id)
+    if not res:
+        raise HTTPException(status_code=404, detail="Not Found")
     return res
 
 
-@router.patch("/{blog_id}", response_model=blog_schema.Blog)
+@router.patch("/{blog_id}", response_model=blog_schema.BlogWithId)
 def update(
     blog_id: int,
     blog_in: blog_schema.BlogBase,
@@ -43,7 +45,7 @@ def update(
     return res
 
 
-@router.delete("/{blog_id}", response_model=blog_schema.Blog)
+@router.delete("/{blog_id}")
 def delete(
     blog_id: int,
     db: Session = Depends(get_db),
@@ -54,4 +56,5 @@ def delete(
         blog_id=blog_id,
         user_id=user_id,
     )
-    return res
+    if res:
+        return "Deleted Successfully"

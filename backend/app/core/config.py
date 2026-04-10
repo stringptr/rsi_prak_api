@@ -6,7 +6,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     SQLITE_DB: str = os.path.join(BASE_DIR, "db", "database.db")
-    # SQLITE_DB: str = Field(default="app/db/database.db")
 
     @property
     def DATABASE_URL(self) -> str:
